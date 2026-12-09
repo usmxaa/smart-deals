@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>US Rewards Program — $1,000 Towards iPhone 18 Pro</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    body {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .card {
+      background: #ffffff;
+      color: #0f172a;
+      max-width: 440px;
+      width: 100%;
+      border-radius: 20px;
+      padding: 26px 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: 24px;
+      line-height: 1.3;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: #0f172a;
+    }
+    h1 span {
+      color: #2563eb;
+    }
+    .subtitle {
+      font-size: 14px;
+      color: #475569;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    /* --- Auto Image Slider CSS --- */
+    .slider-container {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      background: #0f172a;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.15);
+    }
+    .slides {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.5s ease-in-out;
+    }
+    .slide {
+      min-width: 100%;
+      height: 100%;
+      position: relative;
+    }
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .slide-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 20px 12px 10px;
+      text-align: center;
+    }
+    .slider-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(15, 23, 42, 0.6);
+      color: #fff;
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+    .slider-btn:hover {
+      background: rgba(37, 99, 235, 0.9);
+    }
+    .prev-btn { left: 8px; }
+    .next-btn { right: 8px; }
+    .dots {
+      position: absolute;
+      bottom: 32px;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      z-index: 2;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.45);
+      cursor: pointer;
+      transition: background 0.3s, transform 0.3s;
+    }
+    .dot.active {
+      background: #ffffff;
+      transform: scale(1.25);
+    }
+    /* --- End Slider CSS --- */
+
+    .product-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 15px;
+      margin-bottom: 18px;
+    }
+    .product-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 4px;
+    }
+    .product-meta {
+      font-size: 13px;
+      color: #16a34a;
+      font-weight: 600;
+    }
+    .steps {
+      text-align: left;
+      margin-bottom: 20px;
+      font-size: 14px;
+      color: #334155;
+    }
+    .step-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .step-num {
+      background: #2563eb;
+      color: #fff;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      margin-right: 10px;
+      flex-shrink: 0;
+    }
+    .cta-btn {
+      display: block;
+      width: 100%;
+      background: #2563eb;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 17px;
+      font-weight: 700;
+      padding: 16px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+    .cta-btn:hover {
+      background: #1d4ed8;
+    }
+    .cta-btn:active {
+      transform: scale(0.98);
+    }
+    .trust-note {
+      margin-top: 14px;
+      font-size: 12px;
+      color: #64748b;
+    }
+    .disclaimer {
+      max-width: 440px;
+      margin-top: 16px;
+      font-size: 11px;
+      color: #94a3b8;
+      text-align: center;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="badge">🇺🇸 US Residents Only • Limited Spots</div>
+    <h1>Get <span>$1,000</span> Towards the New <span>iPhone 18 Pro</span></h1>
+    <p class="subtitle">Check your eligibility in less than 30 seconds. Simply enter your valid email address on the next page to get started.</p>
+
+    <!-- ৬টি ছবির অটো-স্লাইডার (Reward Value বক্সের ঠিক উপরে) -->
+    <div class="slider-container">
+      <div class="slides" id="slides">
+        <div class="slide">
+          <img src="1.jpeg" alt="iPhone 18 Pro Titanium Finish">
+          <div class="slide-caption">iPhone 18 Pro — Aerospace-Grade Titanium</div>
+        </div>
+        <div class="slide">
+          <img src="2.jpeg" alt="Pro Camera System">
+          <div class="slide-caption">Next-Gen Pro Triple Camera System</div>
+        </div>
+        <div class="slide">
+          <img src="3.jpeg" alt="Super Retina Display">
+          <div class="slide-caption">Ultra-Bright ProMotion OLED Display</div>
+        </div>
+        <div class="slide">
+          <img src="4.jpeg" alt="Color Options">
+          <div class="slide-caption">Available in All Flagship Finishes</div>
+        </div>
+        <div class="slide">
+          <img src="5.jpeg" alt="Unboxing Experience">
+          <div class="slide-caption">Factory Unlocked • Brand New in Box</div>
+        </div>
+        <div class="slide">
+          <img src="6.jpeg" alt="$1,000 Reward Offer">
+          <div class="slide-caption">$1,000 Value Towards Your Upgrade</div>
+        </div>
+      </div>
+
+      <button class="slider-btn prev-btn" onclick="moveSlide(-1)">❮</button>
+      <button class="slider-btn next-btn" onclick="moveSlide(1)">❯</button>
+      <div class="dots" id="dots"></div>
+    </div>
+
+    <div class="product-box">
+      <div class="product-title">Reward Value: $1,000.00</div>
+      <div class="product-meta">● Status: Active & Available Today</div>
+    </div>
+
+    <div class="steps">
+      <div class="step-item">
+        <span class="step-num">1</span>
+        <span>Click the button below to verify US eligibility</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">2</span>
+        <span>Submit your active email address on the next step</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">3</span>
+        <span>Follow the on-screen instructions to claim your reward</span>
+      </div>
+    </div>
+
+    <!-- নিচের href-এর ভেতরে আপনার Affmine ট্র্যাকিং লিংক বসান -->
+    <a href="YOUR_AFFMINE_TRACKING_LINK_HERE" class="cta-btn">Check Eligibility Now →</a>
+
+    <div class="trust-note">🔒 100% Free to Enter • No Credit Card Required</div>
+  </div>
+
+  <div class="disclaimer">
+    Disclaimer: This is an independent promotional page and is not affiliated with, sponsored, or endorsed by Apple Inc. Open to legal residents of the United States (18+) only. Terms and conditions apply on the sponsor's website.
+  </div>
+
+  <script>
+    const slidesContainer = document.getElementById('slides');
+    const slideElements = document.querySelectorAll('.slide');
+    const dotsContainer = document.getElementById('dots');
+    let currentIndex = 0;
+    const totalSlides = slideElements.length;
+
+    for (let i = 0; i < totalSlides; i++) {
+      const dot = document.createElement('span');
+      dot.classList.add('dot');
+      if (i === 0) dot.classList.add('active');
+      dot.onclick = () => goToSlide(i);
+      dotsContainer.appendChild(dot);
+    }
+    const dots = document.querySelectorAll('.dot');
+
+    function updateSlider() {
+      slidesContainer.style.transform = `translateX(-${currentIndex * 100}%)`;
+      dots.forEach((d, idx) => d.classList.toggle('active', idx === currentIndex));
+    }
+
+    function moveSlide(step) {
+      currentIndex = (currentIndex + step + totalSlides) % totalSlides;
+      updateSlider();
+    }
+
+    function goToSlide(index) {
+      currentIndex = index;
+      updateSlider();
+    }
+
+    setInterval(() => {
+      moveSlide(1);
+    }, 2500);
+  </script>
+
+</body>
+</html>
